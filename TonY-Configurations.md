@@ -1,29 +1,3 @@
-TonY provides two ways to configure the system.
-
-### 1. Command line.
-```
-java -cp `hadoop classpath`:/path/to/tony/tony-cli/build/libs/tony-cli-x.x.x-all.jar \
-com.linkedin.tony.cli ClusterSubmitter -conf tony.am.memory=2g -conf tony.worker.memory=3g -conf ...
-```
-
-### 2. Use a configuration file - `tony.xml`
-You can either simply put `tony.xml`'s parent directory inside classpath or specify an the address of `tony.xml` with:
-```
-java -cp `hadoop classpath`:/path/to/li-tony/build/tony-cli/libs/tony-cli-x.x.x-all.jar \
-com.linkedin.tony.cli ClusterSubmitter -conf_file /home/user/tony.xml
-
-```
-
-The format of tony.xml is like below:
-```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><configuration>
-  <property>
-    <name>tony.application.insecure-mode</name>
-    <value>true</value>
-  </property>
-</configuration>
-```
-
 ## Application Properties:
 | Name                               | Default               | Meaning                                                            |
 |------------------------------------|-----------------------|--------------------------------------------------------------------|
