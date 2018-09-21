@@ -41,7 +41,7 @@
 
 ## Others
 | Name                            | Default | Meaning                                                                                                                                         |
-|---------------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| tony.application.insecure-mode  | false   | Whether this application is running in a Kerberized grid. Enabling this will fetch tokens from the cluster aswell as between the client and AM. |
-| tony.application.hdfs-conf-path |         | Path to HDFS configuration, to be passed as an environment variable to the python training scripts.                                             |
-| tony.application.yarn-conf-path |         | Path to YARN configuration, to be passed as an environment variable to the python training scripts.                                             |
+|------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| tony.application.security.enabled  | true    | Whether this application is running in a Kerberized grid. Setting this to `true` will fetch tokens from the cluster as well as between the client and AM. |
+| tony.application.hdfs-conf-path    |         | Path to HDFS configuration, to be passed as an environment variable to the python training scripts.                                                        |
+| tony.application.yarn-conf-path    |         | Path to YARN configuration, to be passed as an environment variable to the python training scripts.                                                        |
