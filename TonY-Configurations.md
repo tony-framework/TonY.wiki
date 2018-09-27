@@ -28,6 +28,51 @@
 | tony.am.gpus        | 0       | Number of AM GPUs to use. (In general, should only be applicable in single node mode.) |
 
 ## Executor Configuration
+TonY determines which TensorFlow job types to allocate based on configurations of the form "tony.X.instances". For each job "X", it will also search for resource requests corresponding to this TensorFlow job.
+
+For example, you can configure a ps, worker, and chief job via:
+
+    <configuration>
+      <property>
+        <name>tony.worker.instances</name>
+        <value>4</value>
+      </property>
+      <property>
+        <name>tony.worker.memory</name>
+        <value>4g</value>
+      </property>
+      <property>
+        <name>tony.worker.gpus</name>
+        <value>1</value>
+      </property>
+      <property>
+        <name>tony.worker.instances</name>
+        <value>4</value>
+      </property>
+      <property>
+        <name>tony.worker.memory</name>
+        <value>4g</value>
+      </property>
+      <property>
+        <name>tony.ps.memory</name>
+        <value>3g</value>
+      </property>
+      <property>
+        <name>tony.chief.instances</name>
+        <value>1</value>
+      </property>
+      <property>
+        <name>tony.chief.memory</name>
+        <value>6g</value>
+      </property>
+      <property>
+        <name>tony.chief.gpus</name>
+        <value>1</value>
+      </property>
+    </configuration>
+
+Note that TonY will configure default one ps and one worker and no other TensorFlow jobs (in this case, there will be four workers allocated since this is explicitly configured, and one ps since "tony.ps.instances" is omitted). Furthermore TonY will also configure one chief task since "tony.chief.instances" is configured to 1, and this task will have 6 GB and 1 GPU allocated for it.
+
 | Name                  | Default | Meaning                                                                                |
 |-----------------------|---------|----------------------------------------------------------------------------------------|
 | tony.ps.memory        | 2g      | Parameter server memory size, requested as a string (e.g. '2g' or '2048m').            |
