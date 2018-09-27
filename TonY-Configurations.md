@@ -27,7 +27,13 @@
 | tony.am.vcores      | 1       | Number of AM vcores to use.                                                            |
 | tony.am.gpus        | 0       | Number of AM GPUs to use. (In general, should only be applicable in single node mode.) |
 
-## Executor Configuration
+## Task Configuration
+| Name                  | Default | Meaning                                                                                |
+|-----------------------|---------|----------------------------------------------------------------------------------------|
+| tony.X.instances     | 1       | Number of tasks for TensorFlowJob "X", default 1 if X=ps or X=worker, 0 otherwise.                                                |
+| tony.X.memory        | 2g      | Memory size per task in TensorFlow job "X", requested as a string (e.g. '2g' or '2048m').            |
+| tony.X.vcores        | 1       | Number of vcores per task in TensorFlow job "X".                                                 |
+| tony.X.gpus      | 0       | Number of GPUs per task in TensorFlow job "X".                                                             |
 TonY determines which TensorFlow job types to allocate based on configurations of the form "tony.X.instances". For each job "X", it will also search for resource requests corresponding to this TensorFlow job.
 
 For example, you can configure a ps, worker, and chief job via:
@@ -72,13 +78,6 @@ For example, you can configure a ps, worker, and chief job via:
     </configuration>
 
 Note that TonY will configure default one ps and one worker and no other TensorFlow jobs (in this case, there will be four workers allocated since this is explicitly configured, and one ps since "tony.ps.instances" is omitted). Furthermore TonY will also configure one chief task since "tony.chief.instances" is configured to 1, and this task will have 6 GB and 1 GPU allocated for it.
-
-| Name                  | Default | Meaning                                                                                |
-|-----------------------|---------|----------------------------------------------------------------------------------------|
-| tony.X.instances     | 1       | Number of tasks for TensorFlowJob "X", default 1 if X=ps or X=worker, 0 otherwise.                                                |
-| tony.X.memory        | 2g      | Memory size per task in TensorFlow job "X", requested as a string (e.g. '2g' or '2048m').            |
-| tony.X.vcores        | 1       | Number of vcores per task in TensorFlow job "X".                                                 |
-| tony.X.gpus      | 0       | Number of GPUs per task in TensorFlow job "X".                                                             |
 
 ## Others
 | Name                            | Default | Meaning                                                                                                                                         |
