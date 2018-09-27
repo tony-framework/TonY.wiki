@@ -34,6 +34,8 @@
 | tony.X.memory        | 2g      | Memory size per task in TensorFlow job "X", requested as a string (e.g. '2g' or '2048m').            |
 | tony.X.vcores        | 1       | Number of vcores per task in TensorFlow job "X".                                                 |
 | tony.X.gpus      | 0       | Number of GPUs per task in TensorFlow job "X".                                                             
+|
+
 TonY determines which TensorFlow job types to allocate based on configurations of the form "tony.X.instances". For each job "X", it will also search for resource requests corresponding to this TensorFlow job.
 
 For example, you can configure a ps, worker, and chief job via:
