@@ -75,14 +75,10 @@ Note that TonY will configure default one ps and one worker and no other TensorF
 
 | Name                  | Default | Meaning                                                                                |
 |-----------------------|---------|----------------------------------------------------------------------------------------|
-| tony.ps.memory        | 2g      | Parameter server memory size, requested as a string (e.g. '2g' or '2048m').            |
-| tony.ps.vcores        | 1       | Number of vcores per parameter server.                                                 |
-| tony.ps.instances     | 1       | Number of parameter servers to request.                                                |
-| tony.ps.instances     | 0       | Timeout, in milliseconds for the user's python processes before forcibly killing them. |
-| tony.worker.memory    | 2g      | Worker memory size, requested as a string (e.g. '2g' or '2048m').                      |
-| tony.worker.vcores    | 1       | Number of vcores per worker.                                                           |
-| tony.worker.gpus      | 0       | Number of GPUs per worker.                                                             |
-| tony.worker.instances | 1       | Number of workers to request.                                                          |
+| tony.X.instances     | 1       | Number of tasks for TensorFlowJob "X", default 1 if X=ps or X=worker, 0 otherwise.                                                |
+| tony.X.memory        | 2g      | Memory size per task in TensorFlow job "X", requested as a string (e.g. '2g' or '2048m').            |
+| tony.X.vcores        | 1       | Number of vcores per task in TensorFlow job "X".                                                 |
+| tony.X.gpus      | 0       | Number of GPUs per task in TensorFlow job "X".                                                             |
 
 ## Others
 | Name                            | Default | Meaning                                                                                                                                         |
