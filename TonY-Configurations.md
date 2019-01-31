@@ -63,6 +63,10 @@ For example, you can configure a ps, worker, and chief job via:
         <value>4g</value>
       </property>
       <property>
+        <name>tony.worker.resources</name>
+        <value>hdfs://namenode:9000/user/tony/hello.py</value>
+      </property>
+      <property>
         <name>tony.ps.memory</name>
         <value>3g</value>
       </property>
