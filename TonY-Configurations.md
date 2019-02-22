@@ -8,7 +8,7 @@
 | tony.application.single-node       | false                 | Whether this is single node training or not.                       |
 | tony.application.enable-preprocess | false                 | Whether the AM should invoke the user's python script or not.      |
 | tony.application.timeout           | 0                     | Max runtime of the application before killing it, in milliseconds. |
-| tony.containers.resources          | n/a                   | A list of HDFS resources to be localized to all containers, delimited by comma|
+| tony.containers.resources          | n/a                   | A list of resources to be localized to all containers, delimited by comma. If a resource has no scheme like _hdfs://_ or _s3://_, the file is considered a local file. You could add #archive annotation, if an entry has #archive, the file will be automatically unzipped when localized to the containers, folder name is the same as the file name. For example: /user/khu/abc.zip#archive would be inferred as a local file and will be unarchived in containers. You would anticipate an abc.zip/ folder in your container's working directory. |
 
 ## Task Properties:
 
@@ -35,7 +35,7 @@
 | tony.X.memory        | 2g      | Memory size per task in TensorFlow job "X", requested as a string (e.g. '2g' or '2048m').            |
 | tony.X.vcores        | 1       | Number of vcores per task in TensorFlow job "X".                                                 |
 | tony.X.gpus      | 0       | Number of GPUs per task in TensorFlow job "X".                                                             |
-| tony.X.resources      | n/a       | A list of HDFS resources to be localized to containers running job "x", delimited by comma.|
+| tony.X.resources      | n/a       | A list of resources to be localized to all containers running "X" jobtype, delimited by comma. If a resource has no scheme like _hdfs://_ or _s3://_, the file is considered a local file. You could add #archive annotation, if an entry has #archive, the file will be automatically unzipped when localized to the containers, folder name is the same as the file name. For example: /user/khu/abc.zip#archive would be inferred as a local file and will be unarchived in containers. You would anticipate an abc.zip/ folder in your container's working directory.|
 
 TonY determines which TensorFlow job types to allocate based on configurations of the form "tony.X.instances". For each job "X", it will also search for resource requests corresponding to this TensorFlow job.
 
