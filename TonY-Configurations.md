@@ -8,6 +8,7 @@
 | tony.application.single-node       | false                 | Whether this is single node training or not.                       |
 | tony.application.enable-preprocess | false                 | Whether the AM should invoke the user's python script or not.      |
 | tony.application.timeout           | 0                     | Max runtime of the application before killing it, in milliseconds. |
+| tony.application.untracked.jobtypes| ps                    | Comma-separated list of task types that TonY will not track and wait for to finish. Once all other task types have finished, the TonY AM will exit. |
 | tony.containers.resources          | n/a                   | A list of resources to be localized to all containers, delimited by comma. If a resource has no scheme like _hdfs://_ or _s3://_, the file is considered a local file. You could add #archive annotation, if an entry has #archive, the file will be automatically unzipped when localized to the containers, folder name is the same as the file name. For example: /user/khu/abc.zip#archive would be inferred as a local file and will be unarchived in containers. You would anticipate an abc.zip/ folder in your container's working directory. |
 
 ## Task Properties:
@@ -15,8 +16,6 @@
 | Name                               | Default   | Meaning                                                                                        |
 |------------------------------------|-----------|------------------------------------------------------------------------------------------------|
 | tony.task.executor.jvm.opts        | -Xmx1536m | JVM opts for each TaskExecutor.                                                                |
-| tony.task.registration-timeout-sec | 300       | Timeout, in seconds, for AM to resubmit unregistered tasks (or fail if no retries configured). |
-| tony.task.registration-retry-count | 0         | How many times we should resubmit unregistered tasks after the timeout interval.               |
 | tony.task.heartbeat-interval       | 1000      | Frequency, in milliseconds, for which TaskExecutors should heartbeat with AM.                  |
 | tony.task.max-missed-heartbeats    | 25        | How many missed heartbeats before declaring a TaskExecutor dead.                               |
 
