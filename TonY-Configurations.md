@@ -22,7 +22,7 @@
 ## AM Configuration
 | Name                | Default | Meaning                                                                                |
 |---------------------|---------|----------------------------------------------------------------------------------------|
-| tony.am.retry-count | 0       | How many times a failed AM should retry.                                               |
+| tony.am.retry-count | 0       | How many times a failed AM should retry. On retry, all tasks (workers, ps, etc.) will be relaunched.                                              |
 | tony.am.memory      | 2g      | AM memory size, requested as a string (e.g. '2g' or '2048m').                          |
 | tony.am.vcores      | 1       | Number of AM vcores to use.                                                            |
 | tony.am.gpus        | 0       | Number of AM GPUs to use. (In general, should only be applicable in single node mode.) |
