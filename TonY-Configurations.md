@@ -15,9 +15,11 @@
 
 | Name                               | Default   | Meaning                                                                                        |
 |------------------------------------|-----------|------------------------------------------------------------------------------------------------|
+| tony.task.max-total-instances | -1 | Maximum number of tasks (of all types) that can be requested. |
 | tony.task.executor.jvm.opts        | -Xmx1536m | JVM opts for each TaskExecutor.                                                                |
-| tony.task.heartbeat-interval       | 1000      | Frequency, in milliseconds, for which TaskExecutors should heartbeat with AM.                  |
+| tony.task.heartbeat-interval-ms       | 1000      | Frequency, in milliseconds, for which TaskExecutors should heartbeat with AM.                  |
 | tony.task.max-missed-heartbeats    | 25        | How many missed heartbeats before declaring a TaskExecutor dead.                               |
+| tony.task.metrics-interval-ms | 5000 | Frequency, in milliseconds, at which TaskExecutors will report metrics to the AM. |
 
 ## AM Configuration
 | Name                | Default | Meaning                                                                                |
