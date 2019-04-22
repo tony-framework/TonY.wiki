@@ -15,7 +15,8 @@
 
 | Name                               | Default   | Meaning                                                                                        |
 |------------------------------------|-----------|------------------------------------------------------------------------------------------------|
-| tony.task.max-total-instances | -1 | Maximum number of tasks (of all types) that can be requested. |
+| tony.task.max-total-instances | -1 | Maximum number of tasks (of all types) that can be requested. `-1` means no limit. |
+| tony.task.max-total-gpus | -1 | Maximum number of GPUs that can be requested across all task types. `-1` means no limit. |
 | tony.task.executor.jvm.opts        | -Xmx1536m | JVM opts for each TaskExecutor.                                                                |
 | tony.task.heartbeat-interval-ms       | 1000      | Frequency, in milliseconds, for which TaskExecutors should heartbeat with AM.                  |
 | tony.task.max-missed-heartbeats    | 25        | How many missed heartbeats before declaring a TaskExecutor dead.                               |
