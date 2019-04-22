@@ -15,3 +15,12 @@ In a secure cluster, where `hadoop.security.authentication` is non-simple and `h
 * defining a `SecurityInfo` that maps a given protocol (e.g.: `MetricsRpc`) to the token selector to use (e.g.: `ClientToAMTokenSelector`)
 
 Currently, both the application RPC server and the metrics RPC server share the same `SecretManager` (`ClientToAMTokenSecretManager`), `PolicyProvider` (`TonyPolicyProvider`), and `SecurityInfo` (`TonyClientAMSecurityInfo`). To add a new secure RPC server, you can probably leverage these existing classes.
+
+When developing an RPC server and client, it's helpful to enable debug logging. You can do this by updating the `log4j.properties` files or by adding
+
+```
+org.apache.log4j.Logger logger4j = org.apache.log4j.Logger.getRootLogger();
+logger4j.setLevel(org.apache.log4j.Level.toLevel("DEBUG"));
+```
+
+to your code to override the `log4j.properties` settings.
