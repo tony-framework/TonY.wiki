@@ -10,6 +10,8 @@
 | tony.application.timeout           | 0                     | Max runtime of the application before killing it, in milliseconds. |
 | tony.application.untracked.jobtypes| ps                    | Comma-separated list of task types that TonY will not track and wait for to finish. Once all other task types have finished, the TonY AM will exit. |
 | tony.containers.resources          | n/a                   | A list of resources to be localized to all containers, delimited by comma. If a resource has no scheme like _hdfs://_ or _s3://_, the file is considered a local file. You could add #archive annotation, if an entry has #archive, the file will be automatically unzipped when localized to the containers, folder name is the same as the file name. For example: /user/khu/abc.zip#archive would be inferred as a local file and will be unarchived in containers. You would anticipate an abc.zip/ folder in your container's working directory. Another notation :: is added since TonY 0.3.3. If you use PATH/TO/abc.txt::def.txt, the abc.txt file would be localized as def.txt in the container working directory. |
+| tony.containers.envs           | n/a               | Container environment setup before the tony starts |
+| tony.execution.envs           | n/a                | Shell environment setup before the actual job starts |
 
 ## Task Properties:
 
