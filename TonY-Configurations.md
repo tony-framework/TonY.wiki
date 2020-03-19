@@ -12,6 +12,8 @@
 | tony.containers.resources          | n/a                   | A list of resources to be localized to all containers, delimited by comma. If a resource has no scheme like _hdfs://_ or _s3://_, the file is considered a local file. You could add #archive annotation, if an entry has #archive, the file will be automatically unzipped when localized to the containers, folder name is the same as the file name. For example: /user/khu/abc.zip#archive would be inferred as a local file and will be unarchived in containers. You would anticipate an abc.zip/ folder in your container's working directory. Another notation :: is added since TonY 0.3.3. If you use PATH/TO/abc.txt::def.txt, the abc.txt file would be localized as def.txt in the container working directory. |
 | tony.containers.envs           | n/a               | Container environment setup before the tony starts |
 | tony.execution.envs           | n/a                | Shell environment setup before the actual job starts |
+| tony.application.stop-on-failure-jobtypes | ps     | Comma-separated list of task types if that type of job instance failed then TonY short-circuits the training and immediately returns failure |
+| tony.application.fail-on-worker-failure-enabled | false | Whether TonY returns successful training with some failed workers. Setting this to `true` will short circuit and immediately stop training if a worker failed |
 
 ## Task Properties:
 
