@@ -14,6 +14,8 @@
 | tony.execution.envs           | n/a                | Shell environment setup before the actual job starts |
 | tony.application.stop-on-failure-jobtypes | ps     | Comma-separated list of task types if that type of job instance failed then TonY short-circuits the training and immediately returns failure |
 | tony.application.fail-on-worker-failure-enabled | false | Whether TonY returns successful training with some failed workers. Setting this to `true` will short circuit and immediately stop training if a worker failed |
+| tony.application.hadoop.location | n/a | URI to the Hadoop dependency archive location. It should have the format in [scheme]://[host][path]#[fragment]. For example, hdfs://hostname/mapred/framework/hadoop-mapreduce-3.1.2.tar#mrframework. The fragment is optional and used as the alias of the localized file in the yarn container. For example, hdfs://ltx1-1234/mapred/framework/hadoop-mapreduce-3.1.2.tar#mrframework will be localized as mrframework rather than hadoop-mapreduce-3.1.2.tar. If this field is not configured, TonY will look up the archive defined in mapreduce.application.framework.path for the Hadoop dependency. If mapreduce.application.framework.path is not configured in mapred-site.xml, TonY will use the Hadoop dependency configured by Yarn.|
+| tony.application.hadoop.classpath | n/a | Classpath to use the Hadoop archive configured by tony.application.hadoop.location. Classpaths are separated by comma. If this field is not configured, TonY will use the classpath defined in mapreduce.application.classpath. If mapreduce.application.classpath is not configured in mapred-site.xml, TonY will use the classpath configured by Yarn. |
 
 ## Task Properties:
 
@@ -94,8 +96,9 @@ For example, you can configure a ps, worker, and chief job via:
 Note that TonY will configure default one ps and one worker and no other TensorFlow jobs (in this case, there will be four workers allocated since this is explicitly configured, and one ps since "tony.ps.instances" is omitted). Furthermore TonY will also configure one chief task since "tony.chief.instances" is configured to 1, and this task will have 6 GB and 1 GPU allocated for it.
 
 ## Others
-| Name                            | Default | Meaning                                                                                                                                         |
-|------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| tony.application.security.enabled  | true    | Whether this application is running in a Kerberized grid. Setting this to `true` will fetch tokens from the cluster as well as between the client and AM. |
-| tony.application.hdfs-conf-path    |         | Path to HDFS configuration, to be passed as an environment variable to the python training scripts.                                                        |
-| tony.application.yarn-conf-path    |         | Path to YARN configuration, to be passed as an environment variable to the python training scripts.                                                        |
+| Name                                | Default | Meaning                                                                                                                                         |
+|----------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| tony.application.security.enabled      | true    | Whether this application is running in a Kerberized grid. Setting this to `true` will fetch tokens from the cluster as well as between the client and AM. |
+| tony.application.hdfs-conf-path        |         | Path to HDFS configuration, to be passed as an environment variable to the python training scripts.                                                        |
+| tony.application.yarn-conf-path        |         | Path to YARN configuration, to be passed as an environment variable to the python training scripts.                                                        |
+| tony.application.mapred-conf-path      |         | Path to MapReduce configuration, to be passed as an environment variable to the python training scripts.                                                        |
