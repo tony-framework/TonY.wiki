@@ -20,6 +20,7 @@
 | tony.application.hadoop.classpath | n/a | Classpath to use the Hadoop archive configured by tony.application.hadoop.location. Classpaths are separated by comma. If this field is not configured, TonY will use the classpath defined in mapreduce.application.classpath. If mapreduce.application.classpath is not configured in mapred-site.xml, TonY will use the classpath configured by Yarn. |
 | tony.application.group.X | n/a | Group to be used as the other tasks dependency. If this field is not configured, TonY will not use the tony.application.dependency.Y.timeout.after.X . Groups members are separated by comma, like tony.application.group.A=chief,worker |
 | tony.application.dependency.Y.timeout.after.X | n/a | Timeout(sec) to be used when configured task job type's(Y) dependent group(X) all jobs finished. If it reached timeout, TonY will make job fail. For example, sometimes due to tensorflow bug, the workers will hang after the chief finished. We could use config like `tony.application.group.A = chief` and `tony.application.dependency.worker.timeout.after.A = 3600` . The worker will be alive 3600(sec) after chief finished. So both need to be used in combination. |
+| tony.application.dependency.Y.timeout.after.X.ignored | false | Whether the training job will exit once dependency times out. If true, it will mark the task role of Y untracked.|
 
 ## Task Properties:
 
